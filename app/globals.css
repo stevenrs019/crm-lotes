@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "react-phone-number-input/style.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --font-primary: var(--font-primary);
+  --font-size-title: 32px;
+  --font-size-subtitle: 20px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-primary);
+}
+
+
+/* Custom styles for react-phone-number-input to match the new UI */
+.ds-phone-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.ds-phone-input .PhoneInputCountry {
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+.ds-phone-input .PhoneInputCountryIcon {
+  width: 24px;
+  height: 16px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+}
+
+.ds-phone-input .PhoneInputCountrySelectArrow {
+  opacity: 0.5;
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+}
+
+.ds-phone-input .PhoneInputInput {
+  background: #f4f4f5;
+  width: 100%;
+  box-sizing: border-box;
+  color: #111;
+  font-size: 16px;
+  padding: 8px 14px;
+  outline: none;
+  border: 1px solid #e4e4e7;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  border-radius: 8px;
+  height: 42px;
+}
+
+.ds-phone-input .PhoneInputInput:focus,
+.ds-phone-input .PhoneInputCountry:focus-within {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+}
+
+.ds-phone-input.error .PhoneInputInput,
+.ds-phone-input.error .PhoneInputCountry {
+  border-color: #e53935;
+}
+
+.ds-phone-input.error .PhoneInputInput:focus,
+.ds-phone-input.error .PhoneInputCountry:focus-within {
+  box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.18);
+}

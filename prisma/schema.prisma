@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EstadoLote {
+  DISPONIBLE
+  RESERVADO
+  VENDIDO
+}
+
+model Lote {
+  id        Int        @id @default(autoincrement())
+  numero    String
+  bloque    String
+  proyecto  String
+  poligono  String
+  estado    EstadoLote @default(DISPONIBLE)
+  precioUSD Int?
+  areaM2    Float?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
